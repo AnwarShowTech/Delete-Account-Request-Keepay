@@ -1,0 +1,532 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1027E8">
+
+  <title>Request Account Deletion | Keepay</title>
+
+  <meta name="description" content="Request deletion of your Keepay account and associated personal data.">
+
+  <style>
+    :root {
+      --primary: #1027E8;
+      --primary-dark: #091DB5;
+      --primary-light: #4962FF;
+      --ink: #10162E;
+      --muted: #69738B;
+      --surface: #FFFFFF;
+      --background: #F3F6FF;
+      --border: #DFE6FF;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 36px 16px;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 10% 5%, rgba(16,39,232,.10), transparent 30%),
+        radial-gradient(circle at 95% 95%, rgba(73,98,255,.10), transparent 30%),
+        var(--background);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 720px;
+    }
+
+    /* KEEPAY BRAND */
+    .brand {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .logo {
+      width: 90px;
+      height: 90px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 24px;
+      background: var(--primary);
+      box-shadow: 0 10px 25px rgba(16,39,232,.24);
+      color: white;
+      font-size: 65px;
+      font-weight: 950;
+      letter-spacing: -7px;
+      font-style: italic;
+      padding-right: 7px;
+    }
+
+    .brand-name {
+      margin: 0;
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: -.8px;
+      color: var(--ink);
+    }
+
+    .brand-tag {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* MAIN CARD */
+    .card {
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: 0 18px 55px rgba(16,39,100,.09);
+    }
+
+    .hero {
+      padding: 32px 34px 26px;
+      color: white;
+      background: linear-gradient(
+        120deg,
+        #091DB5,
+        #1027E8 65%,
+        #4962FF
+      );
+    }
+
+    .eyebrow {
+      margin: 0 0 9px;
+      color: #DDE4FF;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(25px, 5vw, 34px);
+      line-height: 1.15;
+      letter-spacing: -.8px;
+    }
+
+    .hero p {
+      max-width: 550px;
+      margin: 12px 0 0;
+      color: #E9EDFF;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .content {
+      padding: 28px 34px 32px;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 17px;
+    }
+
+    .intro {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    /* FORM */
+    label {
+      display: block;
+      margin: 16px 0 7px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid #DCE3FA;
+      border-radius: 11px;
+      background: #FAFBFF;
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border .2s, box-shadow .2s;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(16,39,232,.12);
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    /* ACTION BUTTONS */
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .btn {
+      min-height: 48px;
+      padding: 12px 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: 0;
+      border-radius: 11px;
+      text-decoration: none;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 750;
+      cursor: pointer;
+      transition: transform .15s, filter .15s;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .email {
+      color: white;
+      background: var(--primary);
+    }
+
+    .whatsapp {
+      color: white;
+      background: #168B55;
+    }
+
+    /* CONTACT INFORMATION */
+    .contact-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .contact {
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #F8FAFF;
+      color: var(--ink);
+      text-decoration: none;
+      min-width: 0;
+      transition: border .2s, transform .2s;
+    }
+
+    .contact:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .contact small {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .contact strong {
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    /* PRIVACY NOTICE */
+    .notice {
+      margin-top: 24px;
+      padding: 15px 16px;
+      border-radius: 12px;
+      background: #F1F4FF;
+      border: 1px solid var(--border);
+      color: #59647E;
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    .notice strong {
+      color: var(--ink);
+    }
+
+    /* FOOTER */
+    .footer {
+      padding: 18px 10px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 560px) {
+      body {
+        padding: 18px 12px;
+      }
+
+      .hero, .content {
+        padding-left: 22px;
+        padding-right: 22px;
+      }
+
+      .actions, .contact-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="page">
+
+    <!-- KEEPAY BRAND -->
+    <header class="brand">
+
+      <div class="logo" aria-label="Keepay logo">
+        K
+      </div>
+
+      <p class="brand-name">Keepay</p>
+
+      <p class="brand-tag">
+        Account and privacy support
+      </p>
+
+    </header>
+
+    <!-- MAIN CARD -->
+    <section class="card" aria-labelledby="page-title">
+
+      <div class="hero">
+
+        <p class="eyebrow">Privacy Request</p>
+
+        <h1 id="page-title">
+          Request Account Deletion
+        </h1>
+
+        <p>
+          You can contact our support team to request deletion
+          of your Keepay account and associated personal data.
+        </p>
+
+      </div>
+
+      <div class="content">
+
+        <h2>How to submit your request</h2>
+
+        <p class="intro">
+          Enter the phone number or email address linked to
+          your Keepay account. Then choose email or WhatsApp
+          to send your request to our support team.
+          Please do not send your password, transaction PIN, or OTP.
+        </p>
+
+        <!-- DELETION FORM -->
+        <form id="deletionForm">
+
+          <label for="account">
+            Phone number or email linked to your account *
+          </label>
+
+          <input
+            id="account"
+            name="account"
+            type="text"
+            autocomplete="email"
+            required
+            placeholder="Enter your registered phone number or email"
+          >
+
+          <label for="details">
+            Additional information (optional)
+          </label>
+
+          <textarea
+            id="details"
+            name="details"
+            placeholder="You may add a short note to help us identify your account. Do not include your password, PIN or OTP."
+          ></textarea>
+
+          <div class="actions">
+
+            <button
+              class="btn email"
+              type="button"
+              id="emailBtn"
+            >
+              ✉ Send request by email
+            </button>
+
+            <button
+              class="btn whatsapp"
+              type="button"
+              id="whatsappBtn"
+            >
+              WhatsApp support
+            </button>
+
+          </div>
+
+        </form>
+
+        <!-- CONTACT INFORMATION -->
+        <div class="contact-row">
+
+          <a
+            class="contact"
+            href="mailto:mjabirmuhd@gmail.com"
+          >
+            <small>SUPPORT EMAIL</small>
+            <strong>mjabirmuhd@gmail.com</strong>
+          </a>
+
+          <a
+            class="contact"
+            href="tel:+2349134199445"
+          >
+            <small>PHONE SUPPORT</small>
+            <strong>09134199445</strong>
+          </a>
+
+        </div>
+
+        <!-- PRIVACY NOTICE -->
+        <div class="notice">
+
+          <strong>What happens next?</strong>
+          <br>
+
+          Our support team will review your request and may
+          contact you to verify that you own the account.
+          Once verified, your account and associated personal
+          data will be deleted, except information we are
+          legally required or permitted to retain.
+
+          Any retained data will be handled according to
+          applicable legal requirements.
+
+          <br><br>
+
+          Submitting a request does not instantly delete
+          your account. Please do not share passwords,
+          transaction PINs, or one-time verification codes.
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+      © <span id="year"></span>
+      Keepay. All rights reserved.
+
+    </footer>
+
+  </main>
+
+  <script>
+
+    const supportEmail = "mjabirmuhd@gmail.com";
+    const whatsappNumber = "2349134199445";
+
+    function getRequestMessage() {
+
+      const account =
+        document.getElementById("account").value.trim();
+
+      const details =
+        document.getElementById("details").value.trim();
+
+      if (!account) {
+
+        document.getElementById("account").focus();
+
+        alert(
+          "Please enter the phone number or email linked to your account."
+        );
+
+        return null;
+      }
+
+      return [
+        "Hello Keepay Support,",
+        "",
+        "I would like to request the deletion of my Keepay account and associated personal data.",
+        "",
+        "Registered phone number or email: " + account,
+        details ? "Additional information: " + details : "",
+        "",
+        "Please let me know if you need any information to verify account ownership.",
+        "",
+        "Thank you."
+      ].filter(Boolean).join("\n");
+
+    }
+
+    // EMAIL REQUEST
+    document.getElementById("emailBtn")
+      .addEventListener("click", function () {
+
+        const message = getRequestMessage();
+
+        if (!message) return;
+
+        const subject = encodeURIComponent(
+          "Keepay Account Deletion Request"
+        );
+
+        window.location.href =
+          "mailto:" + supportEmail +
+          "?subject=" + subject +
+          "&body=" + encodeURIComponent(message);
+
+      });
+
+    // WHATSAPP REQUEST
+    document.getElementById("whatsappBtn")
+      .addEventListener("click", function () {
+
+        const message = getRequestMessage();
+
+        if (!message) return;
+
+        window.open(
+          "https://wa.me/" + whatsappNumber +
+          "?text=" + encodeURIComponent(message),
+          "_blank",
+          "noopener,noreferrer"
+        );
+
+      });
+
+    // AUTOMATIC COPYRIGHT YEAR
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+  </script>
+
+</body>
+</html>
